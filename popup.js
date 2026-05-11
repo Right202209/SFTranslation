@@ -6,6 +6,9 @@ import {
   isEngineConfigured
 } from './translate-engines.js';
 
+const NOTES_STORAGE_DEFAULTS = Object.freeze({ notes: '' });
+const MAX_NOTES_LENGTH = 4000;
+
 const SPEECH_LANGS = Object.freeze({
   zh: 'zh-CN',
   en: 'en-US',
@@ -44,10 +47,23 @@ const FALLBACK_MESSAGES = Object.freeze({
   settings: '设置',
   swapLanguages: '交换语言',
   copy: '复制',
-  speak: '朗读'
+  speak: '朗读',
+  translateTab: '翻译',
+  notesTab: '记录',
+  notesPlaceholder: '记录临时内容...',
+  clearNotes: '清空记录',
+  notesSaved: '记录已保存',
+  notesCleared: '记录已清空',
+  notesTooLong: '记录最多 4000 个字符。',
+  notesSaveFailed: '记录保存失败。',
+  toolsLabel: '工具',
+  notesLabel: '记录内容'
 });
 
 const elements = {
+  mainTabList: document.querySelector('.main-tabs'),
+  mainTabs: Array.from(document.querySelectorAll('.main-tab')),
+  panels: Array.from(document.querySelectorAll('.panel')),
   engineTabs: Array.from(document.querySelectorAll('.engine-tab')),
   sourceLang: document.querySelector('#source-lang'),
   targetLang: document.querySelector('#target-lang'),
@@ -58,12 +74,15 @@ const elements = {
   copyResult: document.querySelector('#copy-result'),
   speakResult: document.querySelector('#speak-result'),
   openOptions: document.querySelector('#open-options'),
+  notesText: document.querySelector('#notes-text'),
+  clearNotes: document.querySelector('#clear-notes'),
   statusText: document.querySelector('#status-text')
 };
 
 let settings = { ...DEFAULT_SETTINGS };
 let currentEngine = DEFAULT_SETTINGS.engine;
 let translateTimer = 0;
+let notesTimer = 0;
 let latestRequestId = 0;
 let statusTimer = 0;
 
@@ -79,7 +98,13 @@ const t = (key, substitutions) =>
 
 const applyStaticI18n = () => {
   document.title = t('extensionName');
+  elements.mainTabList.setAttribute('aria-label', t('toolsLabel'));
+  elements.notesText.setAttribute('aria-label', t('notesLabel'));
+  elements.mainTabs.forEach((tab) => {
+    tab.textContent = t(tab.dataset.panel === 'notes' ? 'notesTab' : 'translateTab');
+  });
   elements.inputText.placeholder = t('inputPlaceholder');
+  elements.notesText.placeholder = t('notesPlaceholder');
   elements.translateButton.textContent = t('translateButton');
   elements.resultText.textContent = t('resultPlaceholder');
   elements.swapLanguages.title = t('swapLanguages');
@@ -89,6 +114,7 @@ const applyStaticI18n = () => {
   elements.speakResult.title = t('speak');
   elements.speakResult.setAttribute('aria-label', t('speak'));
   elements.openOptions.title = t('settings');
+  elements.clearNotes.textContent = t('clearNotes');
 
   elements.engineTabs.forEach((tab) => {
     const engine = ENGINE_DEFINITIONS.find(({ id }) => id === tab.dataset.engine);
@@ -129,12 +155,19 @@ const loadSettings = async () => {
   currentEngine = isEngineConfigured(settings.engine, settings)
     ? settings.engine
     : DEFAULT_SETTINGS.engine;
+  const notesState = await localStorageGet(NOTES_STORAGE_DEFAULTS);
   elements.sourceLang.value = settings.sourceLang || DEFAULT_SETTINGS.sourceLang;
   elements.targetLang.value = settings.targetLang || DEFAULT_SETTINGS.targetLang;
+  elements.notesText.value = notesState.notes || '';
   updateEngineTabs();
 };
 
 const bindEvents = () => {
+  elements.mainTabs.forEach((tab) => {
+    tab.addEventListener('click', () => selectPanel(tab.dataset.panel));
+    tab.addEventListener('keydown', handleMainTabKeydown);
+  });
+
   elements.engineTabs.forEach((tab) => {
     tab.addEventListener('click', () => selectEngine(tab.dataset.engine));
   });
@@ -146,6 +179,16 @@ const bindEvents = () => {
   elements.copyResult.addEventListener('click', copyResultText);
   elements.speakResult.addEventListener('click', speakResultText);
   elements.openOptions.addEventListener('click', () => chrome.runtime.openOptionsPage());
+  elements.notesText.addEventListener('input', scheduleNotesSave);
+  elements.notesText.addEventListener('blur', flushNotesSave);
+  elements.clearNotes.addEventListener('click', () => {
+    clearNotes().catch(() => setStatus(t('notesSaveFailed'), 'error', false));
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      flushNotesSave();
+    }
+  });
 
   elements.inputText.addEventListener('input', () => {
     resizeTextarea();
@@ -166,6 +209,46 @@ const bindEvents = () => {
     });
     updateEngineTabs();
   });
+};
+
+const selectPanel = (panelName, shouldFocus = false) => {
+  elements.mainTabs.forEach((tab) => {
+    const isActive = tab.dataset.panel === panelName;
+    tab.classList.toggle('active', isActive);
+    tab.setAttribute('aria-selected', String(isActive));
+    tab.tabIndex = isActive ? 0 : -1;
+
+    if (isActive && shouldFocus) {
+      tab.focus();
+    }
+  });
+
+  elements.panels.forEach((panel) => {
+    const isActive = panel.id === `${panelName}-panel`;
+    panel.classList.toggle('active', isActive);
+    panel.hidden = !isActive;
+  });
+};
+
+const handleMainTabKeydown = (event) => {
+  const currentIndex = elements.mainTabs.indexOf(event.currentTarget);
+  const lastIndex = elements.mainTabs.length - 1;
+  let nextIndex = currentIndex;
+
+  if (event.key === 'ArrowRight') {
+    nextIndex = currentIndex === lastIndex ? 0 : currentIndex + 1;
+  } else if (event.key === 'ArrowLeft') {
+    nextIndex = currentIndex === 0 ? lastIndex : currentIndex - 1;
+  } else if (event.key === 'Home') {
+    nextIndex = 0;
+  } else if (event.key === 'End') {
+    nextIndex = lastIndex;
+  } else {
+    return;
+  }
+
+  event.preventDefault();
+  selectPanel(elements.mainTabs[nextIndex].dataset.panel, true);
 };
 
 const selectEngine = async (engine) => {
@@ -218,6 +301,35 @@ const persistPopupPreferences = async () => {
     sourceLang: elements.sourceLang.value,
     targetLang: elements.targetLang.value
   });
+};
+
+const scheduleNotesSave = () => {
+  if (elements.notesText.value.length > MAX_NOTES_LENGTH) {
+    elements.notesText.value = elements.notesText.value.slice(0, MAX_NOTES_LENGTH);
+    setStatus(t('notesTooLong'), 'error', false);
+  }
+
+  window.clearTimeout(notesTimer);
+  notesTimer = window.setTimeout(() => {
+    saveNotes().catch(() => setStatus(t('notesSaveFailed'), 'error', false));
+  }, 400);
+};
+
+const flushNotesSave = () => {
+  window.clearTimeout(notesTimer);
+  saveNotes().catch(() => setStatus(t('notesSaveFailed'), 'error', false));
+};
+
+const saveNotes = async () => {
+  await localStorageSet({ notes: elements.notesText.value });
+  setStatus(t('notesSaved'), 'success');
+};
+
+const clearNotes = async () => {
+  window.clearTimeout(notesTimer);
+  elements.notesText.value = '';
+  await localStorageSet({ notes: '' });
+  setStatus(t('notesCleared'), 'success');
 };
 
 const requestTranslate = async ({ silentEmpty = false } = {}) => {
@@ -377,6 +489,37 @@ const storageGet = (defaults) =>
 const storageSet = (values) =>
   new Promise((resolve, reject) => {
     chrome.storage.sync.set(values, () => {
+      const error = chrome.runtime.lastError;
+
+      if (error) {
+        reject(new Error(error.message));
+        return;
+      }
+
+      resolve();
+    });
+  });
+
+const localStorageGet = (defaults) =>
+  new Promise((resolve, reject) => {
+    chrome.storage.local.get(defaults, (items) => {
+      const error = chrome.runtime.lastError;
+
+      if (error) {
+        reject(new Error(error.message));
+        return;
+      }
+
+      resolve({
+        ...defaults,
+        ...items
+      });
+    });
+  });
+
+const localStorageSet = (values) =>
+  new Promise((resolve, reject) => {
+    chrome.storage.local.set(values, () => {
       const error = chrome.runtime.lastError;
 
       if (error) {

@@ -67,6 +67,36 @@
   "speak": {
     "message": "Speak"
   },
+  "translateTab": {
+    "message": "Translate"
+  },
+  "notesTab": {
+    "message": "Notes"
+  },
+  "notesPlaceholder": {
+    "message": "Write temporary notes..."
+  },
+  "clearNotes": {
+    "message": "Clear notes"
+  },
+  "notesSaved": {
+    "message": "Notes saved"
+  },
+  "notesCleared": {
+    "message": "Notes cleared"
+  },
+  "notesTooLong": {
+    "message": "Notes can be up to 4000 characters."
+  },
+  "notesSaveFailed": {
+    "message": "Could not save notes."
+  },
+  "toolsLabel": {
+    "message": "Tools"
+  },
+  "notesLabel": {
+    "message": "Notes"
+  },
   "optionsTitle": {
     "message": "Lite Translate Settings"
   },

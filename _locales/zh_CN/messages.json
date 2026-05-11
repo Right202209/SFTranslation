@@ -67,6 +67,36 @@
   "speak": {
     "message": "朗读"
   },
+  "translateTab": {
+    "message": "翻译"
+  },
+  "notesTab": {
+    "message": "记录"
+  },
+  "notesPlaceholder": {
+    "message": "记录临时内容..."
+  },
+  "clearNotes": {
+    "message": "清空记录"
+  },
+  "notesSaved": {
+    "message": "记录已保存"
+  },
+  "notesCleared": {
+    "message": "记录已清空"
+  },
+  "notesTooLong": {
+    "message": "记录最多 4000 个字符。"
+  },
+  "notesSaveFailed": {
+    "message": "记录保存失败。"
+  },
+  "toolsLabel": {
+    "message": "工具"
+  },
+  "notesLabel": {
+    "message": "记录内容"
+  },
   "optionsTitle": {
     "message": "轻译设置"
   },

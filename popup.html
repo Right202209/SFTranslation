@@ -8,61 +8,83 @@
   </head>
   <body>
     <div class="popup-shell">
-      <header class="engine-tabs" role="tablist" aria-label="翻译引擎">
-        <button class="engine-tab" type="button" role="tab" data-engine="google">谷歌</button>
-        <button class="engine-tab" type="button" role="tab" data-engine="microsoft">微软</button>
-        <button class="engine-tab" type="button" role="tab" data-engine="custom">自定义 AI</button>
+      <header class="main-tabs" role="tablist" aria-label="工具">
+        <button class="main-tab active" id="translate-tab" type="button" role="tab" aria-selected="true" aria-controls="translate-panel" tabindex="0" data-panel="translate">翻译</button>
+        <button class="main-tab" id="notes-tab" type="button" role="tab" aria-selected="false" aria-controls="notes-panel" tabindex="-1" data-panel="notes">记录</button>
       </header>
 
-      <main class="content">
-        <div class="language-row">
-          <select id="source-lang" aria-label="源语言"></select>
-          <button
-            class="icon-button swap-button"
-            id="swap-languages"
-            type="button"
-            title="交换语言"
-            aria-label="交换语言"
-          >
-            ↔
-          </button>
-          <select id="target-lang" aria-label="目标语言"></select>
-        </div>
+      <section class="panel active" id="translate-panel" role="tabpanel" aria-labelledby="translate-tab">
+        <header class="engine-tabs" role="tablist" aria-label="翻译引擎">
+          <button class="engine-tab" type="button" role="tab" data-engine="google">谷歌</button>
+          <button class="engine-tab" type="button" role="tab" data-engine="microsoft">微软</button>
+          <button class="engine-tab" type="button" role="tab" data-engine="custom">自定义 AI</button>
+        </header>
 
-        <textarea
-          id="input-text"
-          spellcheck="false"
-          autocomplete="off"
-          placeholder="输入文本..."
-          aria-label="输入文本"
-        ></textarea>
-
-        <button class="primary-button" id="translate-button" type="button">翻译</button>
-
-        <section class="result-card" aria-live="polite">
-          <div class="result-actions">
+        <main class="content">
+          <div class="language-row">
+            <select id="source-lang" aria-label="源语言"></select>
             <button
-              class="icon-button small"
-              id="copy-result"
+              class="icon-button swap-button"
+              id="swap-languages"
               type="button"
-              title="复制"
-              aria-label="复制"
+              title="交换语言"
+              aria-label="交换语言"
             >
-              📋
+              ↔
             </button>
-            <button
-              class="icon-button small"
-              id="speak-result"
-              type="button"
-              title="朗读"
-              aria-label="朗读"
-            >
-              🔊
-            </button>
+            <select id="target-lang" aria-label="目标语言"></select>
           </div>
-          <p class="result-text placeholder" id="result-text">翻译结果</p>
-        </section>
-      </main>
+
+          <textarea
+            id="input-text"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="输入文本..."
+            aria-label="输入文本"
+          ></textarea>
+
+          <button class="primary-button" id="translate-button" type="button">翻译</button>
+
+          <section class="result-card" aria-live="polite">
+            <div class="result-actions">
+              <button
+                class="icon-button small"
+                id="copy-result"
+                type="button"
+                title="复制"
+                aria-label="复制"
+              >
+                📋
+              </button>
+              <button
+                class="icon-button small"
+                id="speak-result"
+                type="button"
+                title="朗读"
+                aria-label="朗读"
+              >
+                🔊
+              </button>
+            </div>
+            <p class="result-text placeholder" id="result-text">翻译结果</p>
+          </section>
+        </main>
+      </section>
+
+      <section class="panel notes-panel" id="notes-panel" role="tabpanel" aria-labelledby="notes-tab" hidden>
+        <main class="notes-content">
+          <textarea
+            class="notes-textarea"
+            id="notes-text"
+            maxlength="4000"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="记录临时内容..."
+            aria-label="记录内容"
+          ></textarea>
+          <button class="secondary-button" id="clear-notes" type="button">清空记录</button>
+        </main>
+      </section>
 
       <footer class="footer">
         <span class="status" id="status-text" role="status"></span>

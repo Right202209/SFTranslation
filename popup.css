@@ -53,11 +53,51 @@ button {
   box-shadow: var(--shadow);
 }
 
+.main-tabs {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.main-tab {
+  height: 30px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-weight: 600;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.main-tab:hover,
+.main-tab:focus-visible,
+.main-tab.active {
+  background: var(--field-bg);
+  color: var(--text);
+}
+
+.panel {
+  display: none;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+.panel.active {
+  display: flex;
+}
+
 .engine-tabs {
   display: grid;
   flex: 0 0 auto;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding: 8px 10px 0;
+  padding: 0 10px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -102,7 +142,8 @@ button {
   cursor: not-allowed;
 }
 
-.content {
+.content,
+.notes-content {
   display: flex;
   min-height: 0;
   flex: 1 1 auto;
@@ -215,6 +256,34 @@ textarea::placeholder {
   opacity: 0.72;
 }
 
+.secondary-button {
+  height: 34px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--field-bg);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 600;
+  transition:
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.secondary-button:hover,
+.secondary-button:focus-visible {
+  background: #ececf0;
+}
+
+.secondary-button:active {
+  transform: translateY(1px);
+}
+
+.notes-textarea {
+  min-height: 0;
+  flex: 1 1 auto;
+  resize: none;
+}
+
 .result-card {
   position: relative;
   min-height: 96px;
@@ -258,6 +327,7 @@ textarea::placeholder {
   gap: 8px;
   justify-content: space-between;
   padding: 0 8px 8px 12px;
+  border-top: 1px solid var(--border);
 }
 
 .status {
