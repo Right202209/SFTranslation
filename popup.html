@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>轻译</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="popup-shell">
+      <header class="engine-tabs" role="tablist" aria-label="翻译引擎">
+        <button class="engine-tab" type="button" role="tab" data-engine="google">谷歌</button>
+        <button class="engine-tab" type="button" role="tab" data-engine="microsoft">微软</button>
+        <button class="engine-tab" type="button" role="tab" data-engine="custom">自定义 AI</button>
+      </header>
+
+      <main class="content">
+        <div class="language-row">
+          <select id="source-lang" aria-label="源语言"></select>
+          <button
+            class="icon-button swap-button"
+            id="swap-languages"
+            type="button"
+            title="交换语言"
+            aria-label="交换语言"
+          >
+            ↔
+          </button>
+          <select id="target-lang" aria-label="目标语言"></select>
+        </div>
+
+        <textarea
+          id="input-text"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="输入文本..."
+          aria-label="输入文本"
+        ></textarea>
+
+        <button class="primary-button" id="translate-button" type="button">翻译</button>
+
+        <section class="result-card" aria-live="polite">
+          <div class="result-actions">
+            <button
+              class="icon-button small"
+              id="copy-result"
+              type="button"
+              title="复制"
+              aria-label="复制"
+            >
+              📋
+            </button>
+            <button
+              class="icon-button small"
+              id="speak-result"
+              type="button"
+              title="朗读"
+              aria-label="朗读"
+            >
+              🔊
+            </button>
+          </div>
+          <p class="result-text placeholder" id="result-text">翻译结果</p>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span class="status" id="status-text" role="status"></span>
+        <button class="icon-button settings-button" id="open-options" type="button" title="设置">
+          ⚙
+        </button>
+      </footer>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

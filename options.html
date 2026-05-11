@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>轻译设置</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="page">
+      <form class="settings-card" id="settings-form">
+        <header class="card-header">
+          <h1 id="page-title">轻译设置</h1>
+        </header>
+
+        <section class="section">
+          <h2 id="microsoft-title">微软翻译</h2>
+          <label class="field">
+            <span id="microsoft-key-label">API Key</span>
+            <input id="microsoft-api-key" type="password" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span id="microsoft-region-label">区域（例如 eastasia）</span>
+            <input id="microsoft-region" type="text" autocomplete="off" placeholder="eastasia" />
+          </label>
+        </section>
+
+        <section class="section">
+          <h2 id="custom-title">自定义 AI</h2>
+          <label class="field">
+            <span id="custom-base-url-label">Base URL（例如 https://api.openai.com）</span>
+            <input id="custom-base-url" type="url" autocomplete="off" placeholder="https://api.openai.com" />
+          </label>
+          <label class="field">
+            <span id="custom-key-label">API Key</span>
+            <input id="custom-api-key" type="password" autocomplete="off" />
+          </label>
+        </section>
+
+        <label class="checkbox-field">
+          <input id="auto-translate" type="checkbox" />
+          <span id="auto-translate-label">输入后自动翻译（500ms 防抖）</span>
+        </label>
+
+        <div class="actions">
+          <span class="save-status" id="save-status" role="status"></span>
+          <button class="save-button" id="save-button" type="submit">保存</button>
+        </div>
+      </form>
+    </main>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

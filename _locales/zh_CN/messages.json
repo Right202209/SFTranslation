@@ -1,0 +1,148 @@
+{
+  "extensionName": {
+    "message": "轻译"
+  },
+  "extensionDescription": {
+    "message": "轻量级浏览器翻译工具，支持谷歌、微软和自定义 AI 翻译。"
+  },
+  "engine_google": {
+    "message": "谷歌"
+  },
+  "engine_microsoft": {
+    "message": "微软"
+  },
+  "engine_custom": {
+    "message": "自定义 AI"
+  },
+  "inputPlaceholder": {
+    "message": "输入文本..."
+  },
+  "translateButton": {
+    "message": "翻译"
+  },
+  "translating": {
+    "message": "翻译中..."
+  },
+  "translationDone": {
+    "message": "已翻译"
+  },
+  "emptyInput": {
+    "message": "请输入要翻译的文本。"
+  },
+  "copyDone": {
+    "message": "已复制"
+  },
+  "copyFailed": {
+    "message": "复制失败"
+  },
+  "speakUnsupported": {
+    "message": "当前浏览器不支持朗读。"
+  },
+  "speaking": {
+    "message": "朗读中"
+  },
+  "unconfiguredKey": {
+    "message": "未配置密钥"
+  },
+  "resultPlaceholder": {
+    "message": "翻译结果"
+  },
+  "detectedLanguage": {
+    "message": "已检测：$LANG$",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings": {
+    "message": "设置"
+  },
+  "swapLanguages": {
+    "message": "交换语言"
+  },
+  "copy": {
+    "message": "复制"
+  },
+  "speak": {
+    "message": "朗读"
+  },
+  "optionsTitle": {
+    "message": "轻译设置"
+  },
+  "microsoftTranslator": {
+    "message": "微软翻译"
+  },
+  "apiKey": {
+    "message": "API Key"
+  },
+  "microsoftRegion": {
+    "message": "区域（例如 eastasia）"
+  },
+  "customAi": {
+    "message": "自定义 AI"
+  },
+  "customBaseUrl": {
+    "message": "Base URL（例如 https://api.openai.com）"
+  },
+  "autoTranslateOption": {
+    "message": "输入后自动翻译（500ms 防抖）"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "saved": {
+    "message": "已保存"
+  },
+  "lang_auto": {
+    "message": "自动检测"
+  },
+  "lang_zh": {
+    "message": "中文"
+  },
+  "lang_en": {
+    "message": "英语"
+  },
+  "lang_ja": {
+    "message": "日语"
+  },
+  "lang_ko": {
+    "message": "韩语"
+  },
+  "lang_fr": {
+    "message": "法语"
+  },
+  "lang_de": {
+    "message": "德语"
+  },
+  "lang_es": {
+    "message": "西班牙语"
+  },
+  "lang_it": {
+    "message": "意大利语"
+  },
+  "lang_pt": {
+    "message": "葡萄牙语"
+  },
+  "lang_ru": {
+    "message": "俄语"
+  },
+  "lang_ar": {
+    "message": "阿拉伯语"
+  },
+  "lang_hi": {
+    "message": "印地语"
+  },
+  "lang_th": {
+    "message": "泰语"
+  },
+  "lang_vi": {
+    "message": "越南语"
+  },
+  "lang_id": {
+    "message": "印尼语"
+  },
+  "lang_tr": {
+    "message": "土耳其语"
+  }
+}

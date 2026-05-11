@@ -1,0 +1,148 @@
+{
+  "extensionName": {
+    "message": "Lite Translate"
+  },
+  "extensionDescription": {
+    "message": "A lightweight browser translation tool with Google, Microsoft, and custom AI engines."
+  },
+  "engine_google": {
+    "message": "Google"
+  },
+  "engine_microsoft": {
+    "message": "Microsoft"
+  },
+  "engine_custom": {
+    "message": "Custom AI"
+  },
+  "inputPlaceholder": {
+    "message": "Enter text..."
+  },
+  "translateButton": {
+    "message": "Translate"
+  },
+  "translating": {
+    "message": "Translating..."
+  },
+  "translationDone": {
+    "message": "Translated"
+  },
+  "emptyInput": {
+    "message": "Enter text to translate."
+  },
+  "copyDone": {
+    "message": "Copied"
+  },
+  "copyFailed": {
+    "message": "Copy failed"
+  },
+  "speakUnsupported": {
+    "message": "Speech is not supported in this browser."
+  },
+  "speaking": {
+    "message": "Speaking"
+  },
+  "unconfiguredKey": {
+    "message": "Key missing"
+  },
+  "resultPlaceholder": {
+    "message": "Translation"
+  },
+  "detectedLanguage": {
+    "message": "Detected: $LANG$",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "swapLanguages": {
+    "message": "Swap languages"
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "speak": {
+    "message": "Speak"
+  },
+  "optionsTitle": {
+    "message": "Lite Translate Settings"
+  },
+  "microsoftTranslator": {
+    "message": "Microsoft Translator"
+  },
+  "apiKey": {
+    "message": "API Key"
+  },
+  "microsoftRegion": {
+    "message": "Region, for example eastasia"
+  },
+  "customAi": {
+    "message": "Custom AI"
+  },
+  "customBaseUrl": {
+    "message": "Base URL, for example https://api.openai.com"
+  },
+  "autoTranslateOption": {
+    "message": "Auto translate after typing with 500ms debounce"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "lang_auto": {
+    "message": "Auto detect"
+  },
+  "lang_zh": {
+    "message": "Chinese"
+  },
+  "lang_en": {
+    "message": "English"
+  },
+  "lang_ja": {
+    "message": "Japanese"
+  },
+  "lang_ko": {
+    "message": "Korean"
+  },
+  "lang_fr": {
+    "message": "French"
+  },
+  "lang_de": {
+    "message": "German"
+  },
+  "lang_es": {
+    "message": "Spanish"
+  },
+  "lang_it": {
+    "message": "Italian"
+  },
+  "lang_pt": {
+    "message": "Portuguese"
+  },
+  "lang_ru": {
+    "message": "Russian"
+  },
+  "lang_ar": {
+    "message": "Arabic"
+  },
+  "lang_hi": {
+    "message": "Hindi"
+  },
+  "lang_th": {
+    "message": "Thai"
+  },
+  "lang_vi": {
+    "message": "Vietnamese"
+  },
+  "lang_id": {
+    "message": "Indonesian"
+  },
+  "lang_tr": {
+    "message": "Turkish"
+  }
+}
