@@ -2,12 +2,26 @@ import {
   DEFAULT_SETTINGS,
   ENGINE_DEFINITIONS,
   LANGUAGES,
+  MAX_TRANSLATION_LENGTH,
   getLanguageMeta,
   isEngineConfigured
 } from './translate-engines.js';
+import {
+  addTimeAmount,
+  createTextDiff,
+  decodeBase64Text,
+  decodeUrlText,
+  diffDateTimes,
+  encodeBase64Text,
+  encodeUrlText,
+  getCurrentTimeInfo,
+  localTimeToTimestamp,
+  timestampToLocalTime
+} from './tool-utils.js';
 
 const NOTES_STORAGE_DEFAULTS = Object.freeze({ notes: '' });
 const MAX_NOTES_LENGTH = 4000;
+const TOOL_OUTPUT_PLACEHOLDER = 'toolResultPlaceholder';
 
 const SPEECH_LANGS = Object.freeze({
   zh: 'zh-CN',
@@ -37,6 +51,7 @@ const FALLBACK_MESSAGES = Object.freeze({
   translating: '翻译中...',
   translationDone: '已翻译',
   emptyInput: '请输入要翻译的文本。',
+  translationTooLong: '翻译文本最多 $1 个字符。',
   copyDone: '已复制',
   copyFailed: '复制失败',
   speakUnsupported: '当前浏览器不支持朗读。',
@@ -57,7 +72,70 @@ const FALLBACK_MESSAGES = Object.freeze({
   notesTooLong: '记录最多 4000 个字符。',
   notesSaveFailed: '记录保存失败。',
   toolsLabel: '工具',
-  notesLabel: '记录内容'
+  notesLabel: '记录内容',
+  toolsTab: '工具',
+  toolSelectLabel: '选择工具',
+  tool_time: '时间与计划',
+  tool_diff: '文本对比',
+  tool_url: 'URL 编码',
+  tool_base64: 'Base64',
+  tool_expand: '短链接展开',
+  currentTime: '当前时间',
+  timestampPlaceholder: '时间戳（秒或毫秒）',
+  timestampConvert: '转本地时间',
+  datetimeConvert: '转时间戳',
+  dateDiff: '计算间隔',
+  planAmountPlaceholder: '数量',
+  unit_minutes: '分钟',
+  unit_hours: '小时',
+  unit_days: '天',
+  unit_weeks: '周',
+  planAdd: '计算结束时间',
+  diffModeLabel: '对比粒度',
+  diffWord: '单词',
+  diffChar: '字符',
+  diffOldPlaceholder: '原文本',
+  diffNewPlaceholder: '新文本',
+  diffRun: '对比',
+  urlPlaceholder: '输入 URL 或文本',
+  encode: '编码',
+  decode: '解码',
+  base64Placeholder: '输入文本或 Base64',
+  shortUrlPlaceholder: 'https://短链接',
+  expandUrl: '展开链接',
+  toolResultPlaceholder: '工具结果',
+  copiedToolResult: '工具结果已复制',
+  emptyToolInput: '请输入内容。',
+  expandDone: '链接已展开',
+  outputLocalTime: '本地时间',
+  outputIso: 'ISO',
+  outputSeconds: '秒',
+  outputMilliseconds: '毫秒',
+  outputAsSeconds: '按秒',
+  outputAsMilliseconds: '按毫秒',
+  outputDays: '天',
+  outputHours: '小时',
+  outputMinutes: '分钟',
+  outputOriginalUrl: '原链接',
+  outputFinalUrl: '最终链接',
+  outputStatusCode: '状态码',
+  genericToolFailed: '工具执行失败。',
+  errorUrlDecodeFailed: 'URL 解码失败，请检查百分号编码是否完整。',
+  errorBase64DecodeFailed: 'Base64 解码失败，请检查输入内容。',
+  errorInvalidTimestamp: '请输入有效时间戳。',
+  errorInvalidDateTime: '请选择有效日期时间。',
+  errorInvalidDateRange: '请选择有效开始和结束时间。',
+  errorInvalidPlanInput: '请输入有效开始时间和数量。',
+  errorInvalidPlanUnit: '请选择有效时间单位。',
+  errorDiffTooLong: '文本过长，请减少内容后再对比。',
+  errorToolInputTooLong: '输入最多 12000 个字符。',
+  errorShortUrlExpandFailed: '短链接展开失败，请检查链接是否可访问。',
+  errorShortUrlTimeout: '短链接展开超时，请稍后重试。',
+  errorShortUrlLocationMissing: '无法读取短链接跳转地址。',
+  errorShortUrlTooManyRedirects: '短链接跳转次数过多。',
+  errorInvalidHttpUrl: '请输入有效的 http 或 https 链接。',
+  errorShortenerOnly: '仅支持常见短链接域名。',
+  errorPrivateUrlUnsupported: '不支持展开本地或内网链接。'
 });
 
 const elements = {
@@ -76,6 +154,33 @@ const elements = {
   openOptions: document.querySelector('#open-options'),
   notesText: document.querySelector('#notes-text'),
   clearNotes: document.querySelector('#clear-notes'),
+  toolSelect: document.querySelector('#tool-select'),
+  toolSections: Array.from(document.querySelectorAll('.tool-section')),
+  toolOutput: document.querySelector('#tool-output'),
+  currentTime: document.querySelector('#current-time'),
+  timestampInput: document.querySelector('#timestamp-input'),
+  timestampConvert: document.querySelector('#timestamp-convert'),
+  datetimeInput: document.querySelector('#datetime-input'),
+  datetimeConvert: document.querySelector('#datetime-convert'),
+  dateStart: document.querySelector('#date-start'),
+  dateEnd: document.querySelector('#date-end'),
+  dateDiff: document.querySelector('#date-diff'),
+  planStart: document.querySelector('#plan-start'),
+  planAmount: document.querySelector('#plan-amount'),
+  planUnit: document.querySelector('#plan-unit'),
+  planAdd: document.querySelector('#plan-add'),
+  diffMode: document.querySelector('#diff-mode'),
+  diffOld: document.querySelector('#diff-old'),
+  diffNew: document.querySelector('#diff-new'),
+  diffRun: document.querySelector('#diff-run'),
+  urlText: document.querySelector('#url-text'),
+  urlEncode: document.querySelector('#url-encode'),
+  urlDecode: document.querySelector('#url-decode'),
+  base64Text: document.querySelector('#base64-text'),
+  base64Encode: document.querySelector('#base64-encode'),
+  base64Decode: document.querySelector('#base64-decode'),
+  shortUrl: document.querySelector('#short-url'),
+  expandUrl: document.querySelector('#expand-url'),
   statusText: document.querySelector('#status-text')
 };
 
@@ -101,7 +206,12 @@ const applyStaticI18n = () => {
   elements.mainTabList.setAttribute('aria-label', t('toolsLabel'));
   elements.notesText.setAttribute('aria-label', t('notesLabel'));
   elements.mainTabs.forEach((tab) => {
-    tab.textContent = t(tab.dataset.panel === 'notes' ? 'notesTab' : 'translateTab');
+    const tabMessageKeys = {
+      translate: 'translateTab',
+      notes: 'notesTab',
+      tools: 'toolsTab'
+    };
+    tab.textContent = t(tabMessageKeys[tab.dataset.panel]);
   });
   elements.inputText.placeholder = t('inputPlaceholder');
   elements.notesText.placeholder = t('notesPlaceholder');
@@ -115,10 +225,62 @@ const applyStaticI18n = () => {
   elements.speakResult.setAttribute('aria-label', t('speak'));
   elements.openOptions.title = t('settings');
   elements.clearNotes.textContent = t('clearNotes');
+  applyToolsI18n();
 
   elements.engineTabs.forEach((tab) => {
     const engine = ENGINE_DEFINITIONS.find(({ id }) => id === tab.dataset.engine);
     tab.textContent = t(engine?.labelKey || '');
+  });
+};
+
+const applyToolsI18n = () => {
+  elements.toolSelect.setAttribute('aria-label', t('toolSelectLabel'));
+  setSelectOptionText(elements.toolSelect, {
+    time: 'tool_time',
+    diff: 'tool_diff',
+    url: 'tool_url',
+    base64: 'tool_base64',
+    expand: 'tool_expand'
+  });
+  setSelectOptionText(elements.planUnit, {
+    minutes: 'unit_minutes',
+    hours: 'unit_hours',
+    days: 'unit_days',
+    weeks: 'unit_weeks'
+  });
+  setSelectOptionText(elements.diffMode, {
+    word: 'diffWord',
+    char: 'diffChar'
+  });
+  elements.currentTime.textContent = t('currentTime');
+  elements.timestampInput.placeholder = t('timestampPlaceholder');
+  elements.timestampConvert.textContent = t('timestampConvert');
+  elements.datetimeConvert.textContent = t('datetimeConvert');
+  elements.dateDiff.textContent = t('dateDiff');
+  elements.planAmount.placeholder = t('planAmountPlaceholder');
+  elements.planAdd.textContent = t('planAdd');
+  elements.diffMode.setAttribute('aria-label', t('diffModeLabel'));
+  elements.diffOld.placeholder = t('diffOldPlaceholder');
+  elements.diffNew.placeholder = t('diffNewPlaceholder');
+  elements.diffRun.textContent = t('diffRun');
+  elements.urlText.placeholder = t('urlPlaceholder');
+  elements.urlEncode.textContent = t('encode');
+  elements.urlDecode.textContent = t('decode');
+  elements.base64Text.placeholder = t('base64Placeholder');
+  elements.base64Encode.textContent = t('encode');
+  elements.base64Decode.textContent = t('decode');
+  elements.shortUrl.placeholder = t('shortUrlPlaceholder');
+  elements.expandUrl.textContent = t('expandUrl');
+  setToolOutput(t(TOOL_OUTPUT_PLACEHOLDER), { placeholder: true });
+};
+
+const setSelectOptionText = (select, options) => {
+  Object.entries(options).forEach(([value, key]) => {
+    const option = select.querySelector(`option[value="${value}"]`);
+
+    if (option) {
+      option.textContent = t(key);
+    }
   });
 };
 
@@ -184,6 +346,7 @@ const bindEvents = () => {
   elements.clearNotes.addEventListener('click', () => {
     clearNotes().catch(() => setStatus(t('notesSaveFailed'), 'error', false));
   });
+  bindToolEvents();
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') {
       flushNotesSave();
@@ -209,6 +372,30 @@ const bindEvents = () => {
     });
     updateEngineTabs();
   });
+};
+
+const bindToolEvents = () => {
+  elements.toolSelect.addEventListener('change', () => selectTool(elements.toolSelect.value));
+  elements.currentTime.addEventListener('click', showCurrentTime);
+  elements.timestampConvert.addEventListener('click', convertTimestamp);
+  elements.datetimeConvert.addEventListener('click', convertDatetime);
+  elements.dateDiff.addEventListener('click', calculateDateDiff);
+  elements.planAdd.addEventListener('click', calculatePlanEnd);
+  elements.diffRun.addEventListener('click', renderDiff);
+  elements.urlEncode.addEventListener('click', () => transformToolText(elements.urlText, encodeUrlText));
+  elements.urlDecode.addEventListener('click', () => transformToolText(elements.urlText, decodeUrlText));
+  elements.base64Encode.addEventListener('click', () => transformToolText(elements.base64Text, encodeBase64Text));
+  elements.base64Decode.addEventListener('click', () => transformToolText(elements.base64Text, decodeBase64Text));
+  elements.expandUrl.addEventListener('click', () => expandShortUrl());
+};
+
+const selectTool = (tool) => {
+  elements.toolSections.forEach((section) => {
+    const isActive = section.dataset.toolPanel === tool;
+    section.classList.toggle('active', isActive);
+    section.hidden = !isActive;
+  });
+  setToolOutput(t(TOOL_OUTPUT_PLACEHOLDER), { placeholder: true });
 };
 
 const selectPanel = (panelName, shouldFocus = false) => {
@@ -342,6 +529,11 @@ const requestTranslate = async ({ silentEmpty = false } = {}) => {
     return;
   }
 
+  if (text.length > MAX_TRANSLATION_LENGTH) {
+    setStatus(t('translationTooLong', String(MAX_TRANSLATION_LENGTH)), 'error', false);
+    return;
+  }
+
   const requestId = ++latestRequestId;
   setLoading(true);
   setStatus(t('translating'));
@@ -382,6 +574,119 @@ const requestTranslate = async ({ silentEmpty = false } = {}) => {
       setLoading(false);
     }
   }
+};
+
+const showCurrentTime = () => {
+  const info = getCurrentTimeInfo();
+  setToolOutput(`${t('outputLocalTime')}：${info.local}\n${t('outputIso')}：${info.iso}\n${t('outputSeconds')}：${info.timestampSeconds}\n${t('outputMilliseconds')}：${info.timestampMilliseconds}`);
+};
+
+const convertTimestamp = () => {
+  runToolAction(() => {
+    const result = timestampToLocalTime(elements.timestampInput.value.trim());
+    setToolOutput(`${t('outputAsSeconds')}：${result.seconds}\n${t('outputAsMilliseconds')}：${result.milliseconds}`);
+  });
+};
+
+const convertDatetime = () => {
+  runToolAction(() => {
+    const timestamp = localTimeToTimestamp(elements.datetimeInput.value);
+    setToolOutput(`${t('outputSeconds')}：${timestamp.seconds}\n${t('outputMilliseconds')}：${timestamp.milliseconds}`);
+  });
+};
+
+const calculateDateDiff = () => {
+  runToolAction(() => {
+    const result = diffDateTimes(elements.dateStart.value, elements.dateEnd.value);
+    setToolOutput(`${result.sign}${result.days} ${t('outputDays')} ${result.hours} ${t('outputHours')} ${result.minutes} ${t('outputMinutes')}`);
+  });
+};
+
+const calculatePlanEnd = () => {
+  runToolAction(() => {
+    setToolOutput(addTimeAmount(elements.planStart.value, elements.planAmount.value, elements.planUnit.value));
+  });
+};
+
+const transformToolText = (sourceElement, transform) => {
+  runToolAction(() => {
+    const input = sourceElement.value;
+
+    if (!input) {
+      throw new Error(t('emptyToolInput'));
+    }
+
+    setToolOutput(transform(input));
+  });
+};
+
+const renderDiff = () => {
+  runToolAction(() => {
+    const parts = createTextDiff(elements.diffOld.value, elements.diffNew.value, elements.diffMode.value);
+    elements.toolOutput.textContent = '';
+    elements.toolOutput.classList.remove('placeholder');
+
+    parts.forEach((part) => {
+      const span = document.createElement('span');
+      span.textContent = part.value;
+
+      if (part.type === 'add') {
+        span.className = 'diff-added';
+      } else if (part.type === 'remove') {
+        span.className = 'diff-removed';
+      }
+
+      elements.toolOutput.append(span);
+    });
+  });
+};
+
+const expandShortUrl = async () => {
+  const url = elements.shortUrl.value.trim();
+
+  if (!url) {
+    setStatus(t('emptyToolInput'), 'error');
+    return;
+  }
+
+  elements.expandUrl.disabled = true;
+
+  try {
+    const response = await runtimeSendMessage({
+      type: 'EXPAND_SHORT_URL',
+      payload: { url }
+    });
+
+    if (!response?.ok) {
+      throw new Error(response?.error || 'errorShortUrlExpandFailed');
+    }
+
+    setToolOutput(`${t('outputOriginalUrl')}：${response.data.originalUrl}\n${t('outputFinalUrl')}：${response.data.finalUrl}\n${t('outputStatusCode')}：${response.data.status}`);
+    setStatus(t('expandDone'), 'success');
+  } catch (error) {
+    setStatus(localizeToolError(error), 'error', false);
+  } finally {
+    elements.expandUrl.disabled = false;
+  }
+};
+
+const runToolAction = (action) => {
+  try {
+    action();
+  } catch (error) {
+    setStatus(localizeToolError(error), 'error', false);
+  }
+};
+
+const localizeToolError = (error) => {
+  const message = error?.message || 'genericToolFailed';
+  const localizedMessage = t(message);
+  return localizedMessage === message && !message.startsWith('error') ? message : localizedMessage;
+};
+
+const setToolOutput = (text, { placeholder = false } = {}) => {
+  elements.toolOutput.textContent = text;
+  elements.toolOutput.classList.toggle('placeholder', placeholder);
 };
 
 const setResult = (text) => {

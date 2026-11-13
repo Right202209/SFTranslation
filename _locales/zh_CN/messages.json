@@ -29,6 +29,14 @@
   "emptyInput": {
     "message": "请输入要翻译的文本。"
   },
+  "translationTooLong": {
+    "message": "翻译文本最多 $COUNT$ 个字符。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
   "copyDone": {
     "message": "已复制"
   },
@@ -174,5 +182,194 @@
   },
   "lang_tr": {
     "message": "土耳其语"
+  },
+  "toolsTab": {
+    "message": "工具"
+  },
+  "toolSelectLabel": {
+    "message": "选择工具"
+  },
+  "tool_time": {
+    "message": "时间与计划"
+  },
+  "tool_diff": {
+    "message": "文本对比"
+  },
+  "tool_url": {
+    "message": "URL 编码"
+  },
+  "tool_base64": {
+    "message": "Base64"
+  },
+  "tool_expand": {
+    "message": "短链接展开"
+  },
+  "currentTime": {
+    "message": "当前时间"
+  },
+  "timestampPlaceholder": {
+    "message": "时间戳（秒或毫秒）"
+  },
+  "timestampConvert": {
+    "message": "转本地时间"
+  },
+  "datetimeConvert": {
+    "message": "转时间戳"
+  },
+  "dateDiff": {
+    "message": "计算间隔"
+  },
+  "planAmountPlaceholder": {
+    "message": "数量"
+  },
+  "unit_minutes": {
+    "message": "分钟"
+  },
+  "unit_hours": {
+    "message": "小时"
+  },
+  "unit_days": {
+    "message": "天"
+  },
+  "unit_weeks": {
+    "message": "周"
+  },
+  "planAdd": {
+    "message": "计算结束时间"
+  },
+  "diffModeLabel": {
+    "message": "对比粒度"
+  },
+  "diffWord": {
+    "message": "单词"
+  },
+  "diffChar": {
+    "message": "字符"
+  },
+  "diffOldPlaceholder": {
+    "message": "原文本"
+  },
+  "diffNewPlaceholder": {
+    "message": "新文本"
+  },
+  "diffRun": {
+    "message": "对比"
+  },
+  "urlPlaceholder": {
+    "message": "输入 URL 或文本"
+  },
+  "encode": {
+    "message": "编码"
+  },
+  "decode": {
+    "message": "解码"
+  },
+  "base64Placeholder": {
+    "message": "输入文本或 Base64"
+  },
+  "shortUrlPlaceholder": {
+    "message": "https://短链接"
+  },
+  "expandUrl": {
+    "message": "展开链接"
+  },
+  "toolResultPlaceholder": {
+    "message": "工具结果"
+  },
+  "emptyToolInput": {
+    "message": "请输入内容。"
+  },
+  "expandDone": {
+    "message": "链接已展开"
+  },
+  "outputLocalTime": {
+    "message": "本地时间"
+  },
+  "outputIso": {
+    "message": "ISO"
+  },
+  "outputSeconds": {
+    "message": "秒"
+  },
+  "outputMilliseconds": {
+    "message": "毫秒"
+  },
+  "outputAsSeconds": {
+    "message": "按秒"
+  },
+  "outputAsMilliseconds": {
+    "message": "按毫秒"
+  },
+  "outputDays": {
+    "message": "天"
+  },
+  "outputHours": {
+    "message": "小时"
+  },
+  "outputMinutes": {
+    "message": "分钟"
+  },
+  "outputOriginalUrl": {
+    "message": "原链接"
+  },
+  "outputFinalUrl": {
+    "message": "最终链接"
+  },
+  "outputStatusCode": {
+    "message": "状态码"
+  },
+  "genericToolFailed": {
+    "message": "工具执行失败。"
+  },
+  "errorOperationFailed": {
+    "message": "操作失败，请稍后重试。"
+  },
+  "errorUrlDecodeFailed": {
+    "message": "URL 解码失败，请检查百分号编码是否完整。"
+  },
+  "errorBase64DecodeFailed": {
+    "message": "Base64 解码失败，请检查输入内容。"
+  },
+  "errorInvalidTimestamp": {
+    "message": "请输入有效时间戳。"
+  },
+  "errorInvalidDateTime": {
+    "message": "请选择有效日期时间。"
+  },
+  "errorInvalidDateRange": {
+    "message": "请选择有效开始和结束时间。"
+  },
+  "errorInvalidPlanInput": {
+    "message": "请输入有效开始时间和数量。"
+  },
+  "errorInvalidPlanUnit": {
+    "message": "请选择有效时间单位。"
+  },
+  "errorDiffTooLong": {
+    "message": "文本过长，请减少内容后再对比。"
+  },
+  "errorToolInputTooLong": {
+    "message": "输入最多 12000 个字符。"
+  },
+  "errorShortUrlExpandFailed": {
+    "message": "短链接展开失败，请检查链接是否可访问。"
+  },
+  "errorShortUrlTimeout": {
+    "message": "短链接展开超时，请稍后重试。"
+  },
+  "errorShortUrlLocationMissing": {
+    "message": "无法读取短链接跳转地址。"
+  },
+  "errorShortUrlTooManyRedirects": {
+    "message": "短链接跳转次数过多。"
+  },
+  "errorInvalidHttpUrl": {
+    "message": "请输入有效的 http 或 https 链接。"
+  },
+  "errorShortenerOnly": {
+    "message": "仅支持常见短链接域名。"
+  },
+  "errorPrivateUrlUnsupported": {
+    "message": "不支持展开本地或内网链接。"
   }
 }

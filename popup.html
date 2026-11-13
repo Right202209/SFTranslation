@@ -11,6 +11,7 @@
       <header class="main-tabs" role="tablist" aria-label="工具">
         <button class="main-tab active" id="translate-tab" type="button" role="tab" aria-selected="true" aria-controls="translate-panel" tabindex="0" data-panel="translate">翻译</button>
         <button class="main-tab" id="notes-tab" type="button" role="tab" aria-selected="false" aria-controls="notes-panel" tabindex="-1" data-panel="notes">记录</button>
+        <button class="main-tab" id="tools-tab" type="button" role="tab" aria-selected="false" aria-controls="tools-panel" tabindex="-1" data-panel="tools">工具</button>
       </header>
 
       <section class="panel active" id="translate-panel" role="tabpanel" aria-labelledby="translate-tab">
@@ -37,6 +38,7 @@
 
           <textarea
             id="input-text"
+            maxlength="4000"
             spellcheck="false"
             autocomplete="off"
             placeholder="输入文本..."
@@ -83,6 +85,77 @@
             aria-label="记录内容"
           ></textarea>
           <button class="secondary-button" id="clear-notes" type="button">清空记录</button>
+        </main>
+      </section>
+
+      <section class="panel tools-panel" id="tools-panel" role="tabpanel" aria-labelledby="tools-tab" hidden>
+        <main class="tools-content">
+          <select id="tool-select" aria-label="选择工具">
+            <option value="time">时间与计划</option>
+            <option value="diff">文本对比</option>
+            <option value="url">URL 编码</option>
+            <option value="base64">Base64</option>
+            <option value="expand">短链接展开</option>
+          </select>
+
+          <section class="tool-section active" data-tool-panel="time">
+            <div class="tool-row">
+              <button class="secondary-button" id="current-time" type="button">当前时间</button>
+            </div>
+            <input class="tool-input" id="timestamp-input" inputmode="numeric" placeholder="时间戳（秒或毫秒）" aria-label="时间戳" />
+            <button class="secondary-button" id="timestamp-convert" type="button">转本地时间</button>
+            <input class="tool-input" id="datetime-input" type="datetime-local" aria-label="本地时间" />
+            <button class="secondary-button" id="datetime-convert" type="button">转时间戳</button>
+            <div class="tool-grid two-columns">
+              <input class="tool-input" id="date-start" type="datetime-local" aria-label="开始时间" />
+              <input class="tool-input" id="date-end" type="datetime-local" aria-label="结束时间" />
+            </div>
+            <button class="secondary-button" id="date-diff" type="button">计算间隔</button>
+            <div class="tool-grid plan-grid">
+              <input class="tool-input" id="plan-start" type="datetime-local" aria-label="计划开始时间" />
+              <input class="tool-input" id="plan-amount" type="number" step="1" placeholder="数量" aria-label="计划数量" />
+              <select id="plan-unit" aria-label="计划单位">
+                <option value="minutes">分钟</option>
+                <option value="hours">小时</option>
+                <option value="days">天</option>
+                <option value="weeks">周</option>
+              </select>
+            </div>
+            <button class="secondary-button" id="plan-add" type="button">计算结束时间</button>
+          </section>
+
+          <section class="tool-section" data-tool-panel="diff" hidden>
+            <select id="diff-mode" aria-label="对比粒度">
+              <option value="word">单词</option>
+              <option value="char">字符</option>
+            </select>
+            <textarea class="tool-textarea compact" id="diff-old" maxlength="12000" spellcheck="false" placeholder="原文本" aria-label="原文本"></textarea>
+            <textarea class="tool-textarea compact" id="diff-new" maxlength="12000" spellcheck="false" placeholder="新文本" aria-label="新文本"></textarea>
+            <button class="secondary-button" id="diff-run" type="button">对比</button>
+          </section>
+
+          <section class="tool-section" data-tool-panel="url" hidden>
+            <textarea class="tool-textarea" id="url-text" maxlength="12000" spellcheck="false" placeholder="输入 URL 或文本" aria-label="URL 文本"></textarea>
+            <div class="tool-grid two-columns">
+              <button class="secondary-button" id="url-encode" type="button">编码</button>
+              <button class="secondary-button" id="url-decode" type="button">解码</button>
+            </div>
+          </section>
+
+          <section class="tool-section" data-tool-panel="base64" hidden>
+            <textarea class="tool-textarea" id="base64-text" maxlength="12000" spellcheck="false" placeholder="输入文本或 Base64" aria-label="Base64 文本"></textarea>
+            <div class="tool-grid two-columns">
+              <button class="secondary-button" id="base64-encode" type="button">编码</button>
+              <button class="secondary-button" id="base64-decode" type="button">解码</button>
+            </div>
+          </section>
+
+          <section class="tool-section" data-tool-panel="expand" hidden>
+            <input class="tool-input" id="short-url" inputmode="url" maxlength="4096" placeholder="https://短链接" aria-label="短链接" />
+            <button class="secondary-button" id="expand-url" type="button">展开链接</button>
+          </section>
+
+          <section class="tool-output" id="tool-output" aria-live="polite">工具结果</section>
         </main>
       </section>
 

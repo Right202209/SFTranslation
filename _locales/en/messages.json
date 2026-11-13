@@ -29,6 +29,14 @@
   "emptyInput": {
     "message": "Enter text to translate."
   },
+  "translationTooLong": {
+    "message": "Translation text can be up to $COUNT$ characters.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
   "copyDone": {
     "message": "Copied"
   },
@@ -174,5 +182,194 @@
   },
   "lang_tr": {
     "message": "Turkish"
+  },
+  "toolsTab": {
+    "message": "Tools"
+  },
+  "toolSelectLabel": {
+    "message": "Select tool"
+  },
+  "tool_time": {
+    "message": "Time & Plan"
+  },
+  "tool_diff": {
+    "message": "Text Diff"
+  },
+  "tool_url": {
+    "message": "URL Codec"
+  },
+  "tool_base64": {
+    "message": "Base64"
+  },
+  "tool_expand": {
+    "message": "Expand URL"
+  },
+  "currentTime": {
+    "message": "Current time"
+  },
+  "timestampPlaceholder": {
+    "message": "Timestamp in seconds or milliseconds"
+  },
+  "timestampConvert": {
+    "message": "To local time"
+  },
+  "datetimeConvert": {
+    "message": "To timestamp"
+  },
+  "dateDiff": {
+    "message": "Calculate interval"
+  },
+  "planAmountPlaceholder": {
+    "message": "Amount"
+  },
+  "unit_minutes": {
+    "message": "Minutes"
+  },
+  "unit_hours": {
+    "message": "Hours"
+  },
+  "unit_days": {
+    "message": "Days"
+  },
+  "unit_weeks": {
+    "message": "Weeks"
+  },
+  "planAdd": {
+    "message": "Calculate end time"
+  },
+  "diffModeLabel": {
+    "message": "Diff granularity"
+  },
+  "diffWord": {
+    "message": "Word"
+  },
+  "diffChar": {
+    "message": "Character"
+  },
+  "diffOldPlaceholder": {
+    "message": "Original text"
+  },
+  "diffNewPlaceholder": {
+    "message": "New text"
+  },
+  "diffRun": {
+    "message": "Compare"
+  },
+  "urlPlaceholder": {
+    "message": "Enter URL or text"
+  },
+  "encode": {
+    "message": "Encode"
+  },
+  "decode": {
+    "message": "Decode"
+  },
+  "base64Placeholder": {
+    "message": "Enter text or Base64"
+  },
+  "shortUrlPlaceholder": {
+    "message": "https://short.url"
+  },
+  "expandUrl": {
+    "message": "Expand URL"
+  },
+  "toolResultPlaceholder": {
+    "message": "Tool result"
+  },
+  "emptyToolInput": {
+    "message": "Enter content."
+  },
+  "expandDone": {
+    "message": "URL expanded"
+  },
+  "outputLocalTime": {
+    "message": "Local time"
+  },
+  "outputIso": {
+    "message": "ISO"
+  },
+  "outputSeconds": {
+    "message": "Seconds"
+  },
+  "outputMilliseconds": {
+    "message": "Milliseconds"
+  },
+  "outputAsSeconds": {
+    "message": "As seconds"
+  },
+  "outputAsMilliseconds": {
+    "message": "As milliseconds"
+  },
+  "outputDays": {
+    "message": "days"
+  },
+  "outputHours": {
+    "message": "hours"
+  },
+  "outputMinutes": {
+    "message": "minutes"
+  },
+  "outputOriginalUrl": {
+    "message": "Original URL"
+  },
+  "outputFinalUrl": {
+    "message": "Final URL"
+  },
+  "outputStatusCode": {
+    "message": "Status code"
+  },
+  "genericToolFailed": {
+    "message": "Tool failed."
+  },
+  "errorOperationFailed": {
+    "message": "Operation failed. Try again later."
+  },
+  "errorUrlDecodeFailed": {
+    "message": "URL decode failed. Check that percent encoding is complete."
+  },
+  "errorBase64DecodeFailed": {
+    "message": "Base64 decode failed. Check the input."
+  },
+  "errorInvalidTimestamp": {
+    "message": "Enter a valid timestamp."
+  },
+  "errorInvalidDateTime": {
+    "message": "Select a valid date and time."
+  },
+  "errorInvalidDateRange": {
+    "message": "Select a valid start and end time."
+  },
+  "errorInvalidPlanInput": {
+    "message": "Enter a valid start time and amount."
+  },
+  "errorInvalidPlanUnit": {
+    "message": "Select a valid time unit."
+  },
+  "errorDiffTooLong": {
+    "message": "Text is too long. Reduce it before comparing."
+  },
+  "errorToolInputTooLong": {
+    "message": "Input can be up to 12000 characters."
+  },
+  "errorShortUrlExpandFailed": {
+    "message": "Short URL expansion failed. Check whether the link is reachable."
+  },
+  "errorShortUrlTimeout": {
+    "message": "Short URL expansion timed out. Try again later."
+  },
+  "errorShortUrlLocationMissing": {
+    "message": "Could not read the redirect target."
+  },
+  "errorShortUrlTooManyRedirects": {
+    "message": "Too many short URL redirects."
+  },
+  "errorInvalidHttpUrl": {
+    "message": "Enter a valid http or https link."
+  },
+  "errorShortenerOnly": {
+    "message": "Only common short-link domains are supported."
+  },
+  "errorPrivateUrlUnsupported": {
+    "message": "Local and private-network links are not supported."
   }
 }

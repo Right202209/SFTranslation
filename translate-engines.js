@@ -35,6 +35,7 @@ export const LANGUAGES = Object.freeze([
   { code: 'tr', labelKey: 'lang_tr', nameZh: '土耳其语', nameEn: 'Turkish' }
 ]);
 
+export const MAX_TRANSLATION_LENGTH = 4000;
 const REQUEST_TIMEOUT_MS = 10000;
 const CUSTOM_AI_MODEL = 'gpt-4o-mini';
 
@@ -65,6 +66,10 @@ export const translateText = async (payload, settings = DEFAULT_SETTINGS) => {
 
   if (!text) {
     throw new Error('请输入要翻译的文本。');
+  }
+
+  if (text.length > MAX_TRANSLATION_LENGTH) {
+    throw new Error(`翻译文本最多 ${MAX_TRANSLATION_LENGTH} 个字符。`);
   }
 
   if (!targetLang || targetLang === 'auto') {

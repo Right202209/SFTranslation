@@ -33,6 +33,7 @@ body {
 }
 
 button,
+input,
 select,
 textarea {
   font: inherit;
@@ -56,7 +57,7 @@ button {
 .main-tabs {
   display: grid;
   flex: 0 0 auto;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
   padding: 8px 10px;
   border-bottom: 1px solid var(--border);
@@ -143,7 +144,8 @@ button {
 }
 
 .content,
-.notes-content {
+.notes-content,
+.tools-content {
   display: flex;
   min-height: 0;
   flex: 1 1 auto;
@@ -152,12 +154,17 @@ button {
   padding: 10px;
 }
 
+.tools-content {
+  overflow: auto;
+}
+
 .language-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr);
   gap: 6px;
 }
 
+input,
 select,
 textarea {
   width: 100%;
@@ -170,6 +177,7 @@ textarea {
     background 160ms ease;
 }
 
+input,
 select {
   height: 32px;
   min-width: 0;
@@ -186,6 +194,7 @@ textarea {
   resize: none;
 }
 
+input:focus,
 select:focus,
 textarea:focus {
   box-shadow: inset 0 0 0 1px rgba(66, 133, 244, 0.45);
@@ -282,6 +291,74 @@ textarea::placeholder {
   min-height: 0;
   flex: 1 1 auto;
   resize: none;
+}
+
+.tool-section {
+  display: none;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tool-section.active {
+  display: flex;
+}
+
+.tool-grid {
+  display: grid;
+  gap: 6px;
+}
+
+.two-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.plan-grid {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr) minmax(0, 0.75fr);
+}
+
+.tool-row {
+  display: flex;
+  gap: 6px;
+}
+
+.tool-textarea {
+  min-height: 74px;
+  max-height: 100px;
+}
+
+.tool-textarea.compact {
+  min-height: 52px;
+  max-height: 72px;
+}
+
+.tool-output {
+  min-height: 72px;
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--field-bg);
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.tool-output.placeholder {
+  color: #8d9098;
+}
+
+.diff-added {
+  border-radius: 4px;
+  background: rgba(24, 128, 56, 0.14);
+  color: var(--success);
+}
+
+.diff-removed {
+  border-radius: 4px;
+  background: rgba(217, 48, 37, 0.14);
+  color: var(--danger);
+  text-decoration: line-through;
 }
 
 .result-card {
